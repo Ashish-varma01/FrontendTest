@@ -1,13 +1,13 @@
 import '@/styles/globals.css';
-import Link from 'next/link';
 import { AuthProvider } from '@/components/AuthProvider';
-import AuthControls from '@/components/AuthControls';
+import { WishlistProvider } from '@/components/WishlistProvider';
+import Header from '@/components/Header';
 import { Inter as InterFont } from 'next/font/google';
-import ThemeToggle from '@/components/ThemeToggle';
+import type { Metadata } from 'next';
 
 const inter = InterFont({ subsets: ['latin'], display: 'swap' });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Spectra Market',
   description: 'Modern NFT Marketplace',
 };
@@ -33,13 +33,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.className} bg-ink min-h-screen`}>
         <div className='min-h-screen bg-hero-gradient flex flex-col'>
           <AuthProvider>
-            <Header />
-            <main className='flex-1'>
-              <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8'>
-                {children}
-              </div>
-            </main>
-            <Footer />
+            <WishlistProvider>
+              <Header />
+              <main className='flex-1'>
+                <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8'>
+                  {children}
+                </div>
+              </main>
+              <Footer />
+            </WishlistProvider>
           </AuthProvider>
         </div>
       </body>
@@ -47,32 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   );
 }
 
-function Header() {
-  return (
-    <header className='header'>
-      <div className='header-surface'>
-        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3'>
-          <Link href='/' className='flex items-center gap-3 group'>
-            <span className='logo-dot group-hover:scale-105 transition-transform' />
-          </Link>
-          <nav className='flex items-center gap-1 sm:gap-2'>
-            <Link className='nav-link' href='/market'>
-              Market
-            </Link>
-            <Link className='nav-link' href='/collections'>
-              Collections
-            </Link>
-            <Link className='nav-link' href='/create'>
-              Create
-            </Link>
-            <ThemeToggle />
-            <AuthControls />
-          </nav>
-        </div>
-      </div>
-    </header>
-  );
-}
+
 
 function Footer() {
   return (

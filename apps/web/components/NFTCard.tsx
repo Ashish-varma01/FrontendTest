@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { API_URL } from '@/lib/env';
+import WishlistButton from './WishlistButton';
 
 export default function NFTCard({ nft }: { nft: any }) {
   const img = useMemo(() => {
@@ -21,6 +22,7 @@ export default function NFTCard({ nft }: { nft: any }) {
           className='object-cover transition-transform group-hover:scale-[1.03]'
         />
         <div className='absolute inset-0 pointer-events-none bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition' />
+        <WishlistButton nftId={nft._id} size="sm" variant="overlay" />
       </div>
       <div className='px-2 py-3'>
         <div className='text-sm font-medium truncate text-default'>{nft.name}</div>
